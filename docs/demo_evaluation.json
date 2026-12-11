@@ -1,0 +1,115 @@
+{
+  "project": "ChurnGuard AI",
+  "version": "Rebuilt portfolio edition",
+  "dataset_provenance": "Explicit synthetic demonstration, seed 42; not real customer validation",
+  "selected_model": "Logistic Regression",
+  "metadata": {
+    "input_rows": 1800,
+    "unique_rows": 1800,
+    "duplicates_removed": 0,
+    "excluded_columns": [],
+    "target": "churn",
+    "trained_at_utc": "2026-12-11T13:42:32.344667+00:00",
+    "seed": 42,
+    "train_rows": 1440,
+    "test_rows": 360,
+    "cv_folds": 3,
+    "selection": "Highest training-only cross-validation F1; held-out test not used for selection",
+    "python_version": "3.11.9",
+    "sklearn_version": "1.9.1"
+  },
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "train_cv_f1": 0.6767846717215192,
+      "train_cv_f1_std": 0.00987731106763926,
+      "test_accuracy": 0.7,
+      "test_precision": 0.525,
+      "test_recall": 0.7241379310344828,
+      "test_f1": 0.6086956521739131,
+      "test_roc_auc": 0.8011235161107971,
+      "selected_by_train_cv": true
+    },
+    {
+      "model": "Decision Tree",
+      "train_cv_f1": 0.6005202655260066,
+      "train_cv_f1_std": 0.006749731246402296,
+      "test_accuracy": 0.6805555555555556,
+      "test_precision": 0.5037593984962406,
+      "test_recall": 0.5775862068965517,
+      "test_f1": 0.5381526104417671,
+      "test_roc_auc": 0.7504946297343131,
+      "selected_by_train_cv": false
+    },
+    {
+      "model": "Random Forest",
+      "train_cv_f1": 0.6259378960159848,
+      "train_cv_f1_std": 0.012996830956828014,
+      "test_accuracy": 0.7027777777777777,
+      "test_precision": 0.5286624203821656,
+      "test_recall": 0.7155172413793104,
+      "test_f1": 0.608058608058608,
+      "test_roc_auc": 0.7828752119841719,
+      "selected_by_train_cv": false
+    },
+    {
+      "model": "SVM",
+      "train_cv_f1": 0.6470862829588592,
+      "train_cv_f1_std": 0.02654591254410676,
+      "test_accuracy": 0.6833333333333333,
+      "test_precision": 0.5057471264367817,
+      "test_recall": 0.7586206896551724,
+      "test_f1": 0.6068965517241379,
+      "test_roc_auc": 0.7802960712266818,
+      "selected_by_train_cv": false
+    }
+  ],
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        168,
+        76
+      ],
+      [
+        32,
+        84
+      ]
+    ],
+    "Decision Tree": [
+      [
+        178,
+        66
+      ],
+      [
+        49,
+        67
+      ]
+    ],
+    "Random Forest": [
+      [
+        170,
+        74
+      ],
+      [
+        33,
+        83
+      ]
+    ],
+    "SVM": [
+      [
+        158,
+        86
+      ],
+      [
+        28,
+        88
+      ]
+    ]
+  },
+  "limitations": [
+    "Synthetic demo evaluation does not establish performance on real customers.",
+    "Scores are model outputs, not independently calibrated business probabilities.",
+    "Importance is association with model behavior, not causation. Retention recommendations are advisory."
+  ],
+  "evaluation_wall_seconds": 2.31
+}
