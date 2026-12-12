@@ -19,6 +19,17 @@ A custom **React + TypeScript** customer-intelligence workspace with a **FastAPI
 
 ![Actual premium workspace on explicitly synthetic demonstration data](docs/screenshots/premium-overview-desktop.png)
 
+## Quick Start — Windows
+
+> **Machine-specific:** These commands use Mohammed Rafeek’s existing Windows project folder and private Python environment. Other users should follow the general installation instructions below.
+
+```powershell
+Set-Location -LiteralPath "$env:USERPROFILE\OneDrive\Desktop\projects\ChurnGuard-AI"
+& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\ChurnGuard-AI\Scripts\python.exe" scripts/start.py
+```
+
+Open **http://127.0.0.1:8601** in your browser. Stop the application with **Ctrl+C** in the same PowerShell terminal. Do not start a duplicate instance on the same port.
+
 ## Explore the workspace
 
 | Workspace | Working behavior |
