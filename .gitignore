@@ -28,4 +28,13 @@ htmlcov/
 node_modules/
 test-results/
 playwright-report/
+frontend/dist/
+*.csv
+*.xlsx
+*.wav
+*.mp4
+*.webm
+*.zip
 
+
+*.tsbuildinfo

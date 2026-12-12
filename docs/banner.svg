@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">ChurnGuard AI — customer intelligence</title><desc id="desc">Original emerald portfolio branding, not an application screenshot or measured business result.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#064e3b"/><stop offset="1" stop-color="#0d7356"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d1fae5" opacity=".12"/></pattern></defs>
+  <rect width="1280" height="360" rx="26" fill="url(#bg)"/><rect width="1280" height="360" rx="26" fill="url(#grid)"/>
+  <path d="M87 92l43-17 43 17v50c0 31-43 55-43 55s-43-24-43-55z" fill="#10b981"/><path d="M146 111a26 26 0 1 0 0 39" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <g font-family="Segoe UI,Arial,sans-serif"><text x="214" y="113" fill="#a7f3d0" font-size="16" font-weight="600" letter-spacing="4">CUSTOMER INTELLIGENCE</text><text x="210" y="184" fill="#fff" font-size="62" font-weight="750">ChurnGuard AI</text><text x="214" y="226" fill="#d1fae5" font-size="23">Understand risk. Make considered retention decisions.</text>
+  <g font-size="15" fill="#d1fae5"><text x="214" y="291">LEAKAGE-SAFE EVALUATION</text><text x="510" y="291">ACTUAL MODEL OUTPUTS</text><text x="790" y="291">LOCAL PROCESSING</text></g></g>
+  <path d="M1095 72v212M1119 90v176M1143 114v128M1167 145v66" stroke="#a7f3d0" stroke-width="9" opacity=".35" stroke-linecap="round"/>
+</svg>

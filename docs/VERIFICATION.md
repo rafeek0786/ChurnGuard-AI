@@ -1,3 +1,44 @@
+# Premium interface verification
+
+Executed against the saved React/FastAPI upgrade on Windows with Python 3.11.9, Node 24.22.0 and npm 11.19.1. CI targets Node 22 LTS. Synthetic fixtures only; no private customer dataset was used.
+
+## Final executed checks
+
+- Complete Python suite: **41 passed in 22.88 seconds**, including the preserved 15 core/legacy tests and 26 API regressions. Thirteen upstream warnings: twelve existing SVC probability deprecations and one Starlette/httpx test-client deprecation. Warnings were not hidden.
+- Frontend: **5 Vitest tests passed in 5.59 seconds**. Source labels, neutral unavailable scores, actual-record dialogs, focus restoration, error handling and bounded search requests are covered with explicitly controlled API fixtures.
+- TypeScript: passed through `tsc -b`, including the production build.
+- Production build: passed in **4.21 seconds**, 1,703 transformed modules; JS 271.87 kB (84.37 kB gzip), CSS 42.24 kB (9.70 kB gzip). Timings are measured on this host, not portable promises.
+- `python -m pip check`: no broken requirements. npm installation audited 166 packages and reported zero vulnerabilities; this is a point-in-time package audit, not a security certification.
+- Original `data.py`, `modeling.py`, `reporting.py`, `storage.py` and legacy `app.py`: unchanged against the previous release, verified with Git diff.
+
+## Real integrated browser workflow
+
+`python scripts/check_premium.py` passed using the production build, an owned loopback API process and headless Chromium/Playwright. It actually trained all four existing pipelines and scored all **1,800** generated records; no backend/model responses were mocked in this audit.
+
+Verified: labelled untrained state; four-model fitting/scoring; customer profile; pagination; singular search result; risk filter; model studio; individual inference; actual 1,800-row batch inference; JSON download event/filename and authenticated response contents; HTML/comparison/prediction/batch response bytes; 390×844 reflow; 720×450 reflow (equivalent CSS width for 200% on a 1440px desktop); modal keyboard focus containment; invalid CSV rejection preserving the active model; valid CSV import clearing old results and showing the private-upload label; and absence of browser page errors. Native browser zoom/OS display scaling were not exercised directly.
+
+Measured computed text contrast against actual backgrounds: page description and eyebrow **4.96:1**, KPI secondary copy **4.85:1**, panel description **4.71:1**, footer **4.96:1**. These sampled styles pass AA normal-text contrast; this is not a comprehensive accessibility certification.
+
+Six genuine premium captures are retained in `docs/screenshots/`: untrained desktop, trained desktop full page, trained desktop matching viewport, customer profile, model studio and mobile. Earlier Streamlit screenshots remain for honest before/after comparison. All public captures use generated, explicitly labelled synthetic data.
+
+**Download limitation:** the audit verifies the actual UI download event and authenticated API bytes. It does not claim native Save As or a physical file-save dialog passed; automation previously encountered restricted temporary-file saving on this host.
+
+Initial browser attempts failed because the new runner expected a navigation title as the page heading, a text-only row locator, plural wording for one record, an incorrect export filename and an incorrect CSV score-column name. Actual DOM/API diagnostics identified those selector/contract mistakes; assertions were aligned with the saved UI and existing ML export schema. A later measured footer contrast failure was corrected in the stylesheet, then the complete workflow passed. No model threshold or validation rule was weakened.
+
+## Security, bounds and provenance
+
+API regressions cover loopback peers, Host/Origin/forwarded headers, CSRF/session isolation, request and dataset bounds, memory-only multipart processing before scoring, early authorization, stale-job rejection, static-file traversal and actual exports. Large multipart data stays in RAM under bounded limits; no framework-global spool patch is used. Batch input provenance is `uploaded_private`, independent of `training_source`; a synthetic-trained model cannot relabel uploaded rows synthetic. A focused regression verifies both labels.
+
+New API training is deliberately limited to 6,000 unique rows and two million estimated dense cells, with one fitting worker. The existing core/legacy limits are preserved. Sessions are RAM-only and expire; restart loses this workspace's uploaded data and fitted state. See [API contract](API.md).
+
+Windows tooling initially hit native realpath and temporary-cache rename failures. Vite uses its supported preserveSymlinks option, and the executed automation used a process-local writable temporary directory. No ACLs or private-storage checks were relaxed. The existing environment was reused; a clean-machine installer run is not claimed.
+
+Hosted CI/publication must be independently verified after the queued commit is pushed. Local test success alone is not a publication claim. No real-customer validity, fairness, calibration or measured retention savings is established.
+
+---
+
+## Preserved earlier-release evidence
+
 # Executed verification
 
 11 December 2026. Rebuilt edition; all evaluations were computed, not copied from the lost project.

@@ -1,90 +1,154 @@
+<p align="center"><img src="docs/logo.svg" width="76" alt="ChurnGuard AI original logo" /></p>
+
 # ChurnGuard AI
 
-**Customer Churn Prediction and Retention Intelligence**
+**Customer intelligence with evidence behind every score.**
 
-A local, CPU-friendly machine-learning workspace for exploring churn signals, comparing four models and producing explainable, advisory retention actions. Built with Python, Scikit-learn, Streamlit and Plotly.
+![Original emerald branding; not an application screenshot](docs/banner.svg)
 
-> **Rebuilt portfolio edition.** This is a new, validated rebuild—not a claim that lost original code/history was recovered unchanged. The included generator creates explicitly synthetic data. Its evaluation does not establish real-world customer performance.
+[![Functional checks](https://github.com/rafeek0786/ChurnGuard-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/rafeek0786/ChurnGuard-AI/actions/workflows/tests.yml)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-local%20API-009688?logo=fastapi&logoColor=white)
+[![MIT](https://img.shields.io/badge/License-MIT-064E3B)](LICENSE)
 
-![ChurnGuard AI running on explicitly synthetic demonstration data](docs/screenshots/overview-desktop.png)
+A custom **React + TypeScript** customer-intelligence workspace with a **FastAPI adapter and the existing leakage-safe Python ML pipelines**. Premium emerald, mint and off-white presentation, real source-labelled analysis, customer-record profiles and bounded local processing. No paid API or GPU.
 
-## What works
+> **Rebuilt portfolio edition.** A new rebuild and subsequent interface upgrade, not a claim that lost original history was recovered unchanged. Synthetic demonstrations are labelled; their results do not establish real customer performance, calibrated business probabilities or realized retention savings.
 
-- CSV upload with bounded size, rows, cardinality and binary-label validation.
-- Exploratory analysis, missing-value and duplicate checks, identifier/known leakage exclusions.
-- Logistic Regression, Decision Tree, Random Forest and SVM pipelines.
-- **Split before fitting** imputation, one-hot encoding and scaling. Three-fold training-only CV selects the model; holdout accuracy, precision, recall, F1, ROC AUC and confusion matrices are measured afterward.
-- Single-customer and batch inference with the fitted pipeline; unseen categories supported.
-- Supported native feature importance or absolute standardized coefficients; unavailable SVM importance is identified honestly.
-- Advisory, non-automatic retention recommendations.
-- Working evaluation JSON, comparison/scored CSV and portable HTML-report downloads.
-- Optional private local model saving. No uploaded Joblib/pickle execution, model API, automatic customer contact or paid service.
+![Actual premium workspace on explicitly synthetic demonstration data](docs/screenshots/premium-overview-desktop.png)
+
+## Explore the workspace
+
+| Workspace | Working behavior |
+|---|---|
+| Executive overview | Actual outcome/data-quality summaries, risk distribution after inference, interactive source-feature risk matrix and descriptive tenure segments |
+| Customer intelligence | Search, risk/segment filters, pagination and full record-evidence dialogs with generated row references |
+| Model studio | Four preserved pipelines, training-only CV selection, actual holdout metrics/confusion matrices and supported native importance |
+| Prediction desk | Schema-driven individual inference, compatible CSV batch scoring and refresh of current-record scores |
+| Evidence & reports | Actual prediction/batch CSV, comparison CSV, evaluation JSON, standalone HTML and labelled synthetic sample download |
+
+The custom interface includes responsive navigation, collapsible sidebar, keyboard focus/skip link, dialog controls, reduced-motion styling and loading/empty/error states. Untrained panels do not show preset scores.
+
+### Preserved model behavior
+
+- Logistic Regression, Decision Tree, Random Forest and SVM in `churnguard/modeling.py`.
+- **Split before fitting** imputation/encoding/scaling. Three-fold training-only CV selects the model; untouched holdout accuracy, precision, recall, F1 and ROC AUC are measured afterward.
+- The exact fitted pipeline for inference, including supported missing values/unseen categories.
+- Existing bands: Low `<0.35`, Medium `0.35–<0.65`, High `≥0.65`. These remain uncalibrated model-score heuristics.
+- Formula-safe CSV, escaped HTML, advisory retention guidance and the legacy Streamlit entry point.
+
+No untrusted serialized model is loaded. No customer is contacted, discount applied or subscription changed automatically.
 
 ## Windows quick start
 
-Use Python 3.11+ and a terminal in this project directory:
+Requirements: **Python 3.11** and **Node.js 22.12+** with npm (Node 22 LTS recommended). In this project folder:
 
 ```powershell
 py -3.11 scripts/install.py --dev
+& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\ChurnGuard-AI\Scripts\python.exe" scripts/start.py
 ```
 
-The installer creates a separate environment **outside the repository and OneDrive**. By default:
+Open **http://127.0.0.1:8601**. Setup creates/reuses a separate Python environment outside the repository/OneDrive, installs API dependencies and builds `frontend`. The start command serves the production UI/API together on loopback with proxy headers disabled. **Ctrl+C** stops the owned server; no service or LAN listener is installed. Node is needed for setup/development/builds, not for serving an already built UI through Python.
 
-```powershell
-& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\ChurnGuard-AI\Scripts\python.exe" -m streamlit run app.py --server.address 127.0.0.1
-```
-
-Open the loopback URL printed by Streamlit. Use **Synthetic demo → Train & compare → Train & evaluate four models**. Then try Customer risk and Reports. Stop with **Ctrl+C**; no background service is installed.
-
-If your Documents path is redirected to cloud storage, set an unsynchronized location before installation:
+If Documents is cloud-redirected, choose an unsynchronized location before installation and every later run:
 
 ```powershell
 $env:PORTFOLIO_PRIVATE_ROOT = Join-Path $env:LOCALAPPDATA 'PortfolioRebuild-Private'
 py -3.11 scripts/install.py --dev
+& "$env:PORTFOLIO_PRIVATE_ROOT\envs\ChurnGuard-AI\Scripts\python.exe" scripts/start.py
 ```
 
-Use the same variable on later runs. Private-directory permissions are checked before saving a model. Do not bypass an ACL failure or place private data into the source folder. The server binds to `127.0.0.1`; this is a local single-user application, not a public multi-tenant service.
+Private-directory validation stays strict; do not bypass ACL failures or add unexpected principals. The premium API holds data, fitted models and scores in bounded RAM sessions. Restart clears them. Downloads are saved only when explicitly chosen; optional legacy model saving still requires protected private storage.
 
-## Tests and reproducible evaluation
+### Existing isolated environments and development
 
-With the isolated environment's Python:
+Use that environment's Python, or your own separate environment:
+
+```powershell
+python -m pip install -r requirements-dev.txt -c requirements-lock.txt
+cd frontend
+npm ci
+npm run build
+cd ..
+python scripts/start.py
+```
+
+For frontend development, keep API port8601 running and use `npm run dev` inside `frontend` (loopback5171). Its proxy preserves same-origin Host/Origin; it does not enable CORS or trust forwarded headers.
+
+Legacy Streamlit remains separately runnable:
+
+```powershell
+& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\ChurnGuard-AI\Scripts\python.exe" -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+## Demonstrate real functionality
+
+1. Read the explicit synthetic/private-upload source label. Model-dependent panels are unavailable until actual analysis.
+2. Run model analysis. One background worker fits/evaluates four candidates and actually scores current records.
+3. Inspect training-CV selection, holdout metrics, confusion matrices and supported importance. The highest test score does not select the model.
+4. Search/filter/page customer records and open a profile. `CG-…` identifiers are generated row pointers, not invented identities.
+5. Score an individual or compatible CSV. Review model bands and advisory recommendations.
+6. Export source/model/time-labelled evidence. Replacing data invalidates previous results; stale running jobs cannot overwrite the new dataset.
+
+## Data and laptop limits
+
+- UTF-8 CSV **≤15 MB / 20,000 rows / 40 columns**; choose a binary target with both classes (`0/1`, `No/Yes`, `Retained/Churn`).
+- At least80 unique rows and ten examples per class. Missing labels are rejected; known identifiers/post-outcome fields are excluded from fitting.
+- Numeric-text/blank preparation stays stateless; learned preprocessing fits only inside training folds.
+- Premium API training **≤6,000 unique rows / 2 million estimated dense encoded cells**; batch inference is cell-bounded too. Larger input gets a correction message, never silent sampling. Existing core/legacy20,000-row behavior is unchanged.
+- One global training worker, one CSV operation at a time, dataset/batch bound32MB, at most four local sessions with30-minute idle expiry.
+- Matrix preview≤500 records; record pages≤100. Full bounded scores remain available through export.
+
+Tenure segments are descriptive rules, not learned clusters: New≤12months, Established≤36, Long-tenure>36; unsupported/missing tenure is Unsegmented. Currency is not inferred. Importance is model association, not proven causation. Real longitudinal data may require group/time-based validation, consent, fairness review and domain policy; a blacklist cannot detect every semantic leak.
+
+## Local security and privacy
+
+The API requires loopback peer/Host and same Origin, rejects untrusted forwarded headers, and separates unpredictable HttpOnly/SameSite cookies from mutation CSRF tokens. API responses are not cached. Private uploads are authorized before parsing and stay in memory rather than spilling into OS temp. Static serving stays inside the built frontend.
+
+This is **not account authentication, public multi-tenancy, HTTPS/LAN deployment or protection against a compromised OS account**. Keep real datasets, exported records, model artifacts, environments and private screenshots outside source control/cloud folders. See [API boundary and limits](docs/API.md).
+
+## Tests and actual evidence
 
 ```powershell
 python -m pytest -q
+python -m pip check
 python scripts/evaluate_demo.py --output docs/demo_evaluation.json --rows 1800
+cd frontend
+npm run test
+npm run typecheck
+npm run build
 ```
 
-The latter creates actual measured synthetic-demo results, not preset scores. See [verification](docs/VERIFICATION.md) for executed checks and limitations. `requirements-lock.txt` records tested versions; the installer uses these constraints. For your own isolated environment: `python -m pip install -r requirements-dev.txt -c requirements-lock.txt`.
+Use the isolated environment's Python. Lock files record resolved Python/frontend versions. The evaluation command computes synthetic results, not preset accuracy. Executed results/remaining checks are recorded only after execution in [verification](docs/VERIFICATION.md); the real CI badge is not a manually claimed pass count.
 
-## Upload contract
+| Earlier Streamlit interface | Premium custom interface |
+|---|---|
+| [Actual earlier desktop](docs/screenshots/overview-desktop.png) | [Actual premium desktop, matching viewport](docs/screenshots/premium-overview-desktop-viewport.png) |
+| [Actual earlier narrow view](docs/screenshots/overview-mobile.png) | [Actual premium narrow view](docs/screenshots/premium-overview-mobile.png) |
+| [Actual earlier model view](docs/screenshots/evaluation-desktop.png) | [Actual premium model studio](docs/screenshots/premium-models-desktop.png) |
 
-CSV, maximum 15 MB / 20,000 rows / 40 columns. Choose a target containing both binary classes (`0/1`, `No/Yes`, or `Retained/Churn`). At least 80 unique rows and ten examples per class are required. Missing target labels are rejected; missing feature values are learned/imputed only inside training folds. Recognized identifiers and post-outcome fields are excluded. High-cardinality features and infinite values are rejected instead of silently producing a model.
+[Premium customer profile](docs/screenshots/premium-customer-profile.png) · [Untrained premium state](docs/screenshots/premium-before-analysis-desktop.png) · [Premium narrow-screen view](docs/screenshots/premium-overview-mobile.png)
 
-The demo schema is `tenure_months`, `monthly_charge`, `support_tickets`, `contract`, `autopay`, `online_security`, `churn`. Other validated pre-outcome columns are supported. Numeric text with blank entries is converted without learning statistics. Custom CSV semantics still need domain review; a blacklist cannot identify every possible future-information leak.
-
-## Honest interpretation
-
-- Model scores are **not independently calibrated business probabilities**.
-- Bands are UI heuristics: Low `<0.35`, Medium `0.35–<0.65`, High `≥0.65`.
-- A model can be wrong; feature importance is not causation.
-- Synthetic demos demonstrate implementation, not deployment readiness or fairness.
-- No inference result authorizes unsolicited contact, discounts or account changes.
-- Real longitudinal/customer data may require group/time-based validation, monitoring, consent and a reviewed decision policy.
+Branding SVGs are original design assets, not screenshots or measured results. Public app captures use labelled synthetic data only. Browser response checks and native Save As are separate verification claims.
 
 ## Project map
 
 ```text
-app.py                     interactive local dashboard
-churnguard/data.py         generator, validation, export safety
-churnguard/modeling.py     pipelines, train-only selection, inference
-churnguard/reporting.py    real evaluation/report exports
-churnguard/storage.py      private local artifact guard
-tests/                     functional and leakage regressions
-scripts/                   installation and reproducible evaluation
-docs/                      architecture, workflow, data card, interview prep
+frontend/                  React/TypeScript/Vite UI, SVG analytics and tests
+churnguard/api.py           local boundary, session and background-job adapter
+churnguard/data.py          preserved validation and synthetic generator
+churnguard/modeling.py      preserved training/CV/holdout/inference pipeline
+churnguard/reporting.py     preserved actual report generation
+churnguard/storage.py       preserved private storage guard
+app.py                     retained legacy Streamlit interface
+scripts/start.py           production-build loopback startup
+scripts/install.py         private environment and frontend build setup
+tests/                     ML, legacy UI and API regressions
+docs/                      actual evidence, architecture, workflow and data card
 ```
 
-[Architecture](docs/ARCHITECTURE.md) · [Workflow](docs/WORKFLOW.md) · [Data card](docs/DATA_CARD.md) · [Interview preparation](docs/INTERVIEW_PREP.md) · [Dependency notices](THIRD_PARTY_NOTICES.md)
+[Architecture](docs/ARCHITECTURE.md) · [Workflow](docs/WORKFLOW.md) · [API](docs/API.md) · [Data card](docs/DATA_CARD.md) · [Interview preparation](docs/INTERVIEW_PREP.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-License: MIT for this source. Third-party dependencies retain their own licenses. No customer dataset or trained private artifact is distributed.
-
+**License:** MIT for original source/branding; dependencies retain their licenses. No private customer dataset, original sensitive history or trained private model is distributed.
